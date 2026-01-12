@@ -32,9 +32,9 @@ const GirisEkrani = () => {
 
         {/* ORTA: BAŞLIK VE MASKOT */}
         <div className="HeaderArea">
-          <img src={MaskotNormal} alt="Kıvılcım" className="MainMascot" />
-          <h1>🔥 Kıvılcım v2</h1>
-          <p className="App-Motto">HAYAL GÜCÜNÜ ATEŞLE</p>
+          <img src={MaskotNormal} alt="Yazarpusulasi" className="MainMascot" />
+          <h1>🧭Yazar Pusulası</h1>
+          <p className="App-Motto">YAZI DÜNYASINI KEŞFET</p>
         </div>
 
         {/* 4'lü MENÜ IZGARASI */}
@@ -114,7 +114,7 @@ const GirisEkrani = () => {
                 </p>
                 <br/>
                 <p style={{fontSize: '0.9rem', color: '#888', marginTop:'20px', borderTop:'1px solid #eee', paddingTop:'10px'}}>
-                  Bu sitede yer alan içeriklerin, bireysel kullanım dışında izin alınmadan kısmen ya da tamamen kopyalanması, çoğaltılması, kullanılması ve yayınlanması yasaktır. Kıvılcım v2 GenAI’ın tüm hakları saklıdır.
+                  Bu sitede yer alan içeriklerin, bireysel kullanım dışında izin alınmadan kısmen ya da tamamen kopyalanması, çoğaltılması, kullanılması ve yayınlanması yasaktır. Yazar Pusulası GenAI’ın tüm hakları saklıdır.
                 </p>
               </div>
             </div>

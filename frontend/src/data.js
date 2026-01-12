@@ -1,56 +1,31 @@
-// frontend/src/data.js
-// KIVILCIM v2 İDEAL VERİ DOSYASI (Şiir Görselleri Eklendi)
-
-// --- GÖRSEL IMPORTLARI ---
-import blueyImg from './assets/karakterler/bluey.png';
-import bingoImg from './assets/karakterler/bingo.png';
-import baykusKizImg from './assets/karakterler/baykus_kiz.png';
-import pirilImg from './assets/karakterler/piril.png';
-import elifImg from './assets/karakterler/elif.png';
-import elsaImg from './assets/karakterler/elsa.png';
-import sirinImg from './assets/karakterler/sirin.png';
+import aliceImg from './assets/karakterler/alice.png';
+import buzKralicesiImg from './assets/karakterler/buz_kralicesi.png';
+import gencSihirbazImg from './assets/karakterler/genc_sihirbaz.png';
 import heidiImg from './assets/karakterler/heidi.png';
-import niloyaImg from './assets/karakterler/niloya.png';
-import moanaImg from './assets/karakterler/moana.png';
-import kediCocukImg from './assets/karakterler/kedi_cocuk.png';
-import kertenkeleImg from './assets/karakterler/kertenkele.png';
-import kamilImg from './assets/karakterler/kamil.png';
-import hayriImg from './assets/karakterler/hayri.png';
-import gargamelImg from './assets/karakterler/gargamel.png';
-import stitchImg from './assets/karakterler/stitch.png';
-import kukuliImg from './assets/karakterler/kukuli.png';
+import keloglanImg from './assets/karakterler/keloglan.png';
+import kotuBuyucuImg from './assets/karakterler/kotu_buyucu.png';
 import nasreddinHocaImg from './assets/karakterler/nasreddin_hoca.png';
-import hulkImg from './assets/karakterler/hulk.png';
-import orumcekAdamImg from './assets/karakterler/orumcek_adam.png';
-import sonicImg from './assets/karakterler/sonic.png';
+import pamukPrensesImg from './assets/karakterler/pamuk_prenses.png';
+import pinokyoImg from './assets/karakterler/pinokyo.png';
+import savasciKizImg from './assets/karakterler/savasci_kiz.png';
 
+// ÖRNEK METİN GÖRSELLERİ (Bunlar değişmedi)
 import snoopyImg from './assets/ornekler/snoopy.jpg';
 import aliMirmirImg from './assets/ornekler/ali_ve_mirmir.jpg';
 import deneyImg from './assets/ornekler/deney.jpg';
 import telefonImg from './assets/ornekler/telefon.jpg';
 
 export const KARAKTERLER = [
-  { id: 'bluey', name: 'Bluey', img: blueyImg },
-  { id: 'bingo', name: 'Bingo', img: bingoImg },
-  { id: 'baykus_kiz', name: 'Baykuş Kız', img: baykusKizImg },
-  { id: 'piril', name: 'Pırıl', img: pirilImg },
-  { id: 'elif', name: 'Elif', img: elifImg },
-  { id: 'elsa', name: 'Elsa', img: elsaImg },
-  { id: 'sirin', name: 'Şirine', img: sirinImg },
+  { id: 'alice', name: 'Alice', img: aliceImg },
+  { id: 'buz_kralicesi', name: 'Buz Kraliçesi', img: buzKralicesiImg },
+  { id: 'genc_sihirbaz', name: 'Genç Sihirbaz', img: gencSihirbazImg },
   { id: 'heidi', name: 'Heidi', img: heidiImg },
-  { id: 'niloya', name: 'Niloya', img: niloyaImg },
-  { id: 'moana', name: 'Moana', img: moanaImg },
-  { id: 'kedi_cocuk', name: 'Kedi Çocuk', img: kediCocukImg },
-  { id: 'kertenkele', name: 'Kertenkele', img: kertenkeleImg },
-  { id: 'kamil', name: 'Kamil', img: kamilImg },
-  { id: 'hayri', name: 'Hayri', img: hayriImg },
-  { id: 'gargamel', name: 'Gargamel', img: gargamelImg },
-  { id: 'stitch', name: 'Stitch', img: stitchImg },
-  { id: 'kukuli', name: 'Kukuli', img: kukuliImg },
+  { id: 'keloglan', name: 'Keloğlan', img: keloglanImg },
+  { id: 'kotu_buyucu', name: 'Kötü Büyücü', img: kotuBuyucuImg },
   { id: 'nasreddin_hoca', name: 'Nasreddin Hoca', img: nasreddinHocaImg },
-  { id: 'hulk', name: 'Hulk', img: hulkImg },
-  { id: 'orumcek_adam', name: 'Örümcek Adam', img: orumcekAdamImg },
-  { id: 'sonic', name: 'Sonic', img: sonicImg }
+  { id: 'pamuk_prenses', name: 'Pamuk Prenses', img: pamukPrensesImg },
+  { id: 'pinokyo', name: 'Pinokyo', img: pinokyoImg },
+  { id: 'savasci_kiz', name: 'Savaşçı Kız', img: savasciKizImg }
 ];
 
 export const TEMALAR = [

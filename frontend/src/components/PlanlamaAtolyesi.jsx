@@ -82,7 +82,17 @@ const PlanlamaAtolyesi = () => {
     if (tip === 'dortluk') {
       prompt = `"${temaObj.baslik}" temasıyla ilgili, 5. sınıf seviyesinde, kafiyeli ve ritmik 3 FARKLI şiir dörtlüğü yaz. Her dörtlüğü kesinlikle 'START:' ile başlat.`;
     } else {
-      prompt = `"${temaObj.baslik}" temasıyla ilgili, 5. sınıf seviyesinde, şiirde kullanılabilecek 10 adet duygusal kelime listele. Sadece kelimeleri virgülle ayırarak ver.`;
+      prompt = `"${temaObj.baslik}" temasıyla ilgili, 5. sınıf seviyesinde, şiirde kullanılabilecek 10 adet duygusal ve etkileyici kelime listele.
+
+    ÇOK ÖNEMLİ KURALLAR:
+    1. Sadece kelimeleri yaz, başka hiçbir şey yazma.
+    2. "Elbette", "Harika seçim", "İşte kelimeler" gibi giriş cümleleri KESİNLİKLE YAZMA.
+    3. Açıklama yapma.
+    4. Kelimelerin arasına sadece virgül koy.
+    5. Numaralandırma yapma (1. 2. gibi).
+
+    Örnek Cevap Formatı:
+    Umut, Cesaret, Kahramanlık, Sevgi, Vatan`;
     }
 
     try {
@@ -121,8 +131,19 @@ const PlanlamaAtolyesi = () => {
     if (tip === 'sen_baslat') {
       prompt = `"${secilenTema.baslik}" temasına uygun, 5. sınıf seviyesinde, 3 adet merak uyandıran hikâye GİRİŞ CÜMLESİ yaz. Her cümleyi kesinlikle 'START:' ile başlat. Başka açıklama yapma.`;
     } else {
-      prompt = `"${secilenTema.baslik}" temasına uygun, 5. sınıf seviyesinde, 3 adet hikâye fikri oluştur. Her fikir tek satırda olsun ve şu formatı kesinlikle uygula: START:Kahraman: [isim], Yer: [mekan], Olay: [olayı anlatan kısa bir cümle]`;
-    }
+      // GÜNCELLENMİŞ KISIM:
+    prompt = `
+      "${secilenTema.baslik}" temasına uygun, 5. sınıf seviyesinde, 3 adet hikâye fikri oluştur. 
+      Her fikir tek satırda olsun ve şu formatı kesinlikle uygula: 
+      START:Kahraman: [isim], Yer: [mekan], Olay: [karakterin yaşadığı sorunu veya eylemi anlatan cümle]
+
+      🛑 ÇOK ÖNEMLİ KURALLAR:
+      1. "Olay" kısmına ASLA sadece karakter ismini yazma!
+      2. "Olay" kısmı bir EYLEM içermeli. (Örn: "Gizli haritayı bulur", "Köpeğini kaybeder", "Okulda yarışmaya katılır" gibi.)
+      3. Yanlış Örnek: Olay: Zeynep ❌
+      4. Doğru Örnek: Olay: Zeynep gizemli bir ses duyar ✅
+    `;
+  }
 
     try {
       const response = await axios.post(`${API_URL}/api/chat`, {
@@ -168,7 +189,7 @@ const PlanlamaAtolyesi = () => {
       <button className="BackButton" onClick={() => setView('tur_secimi')}>⬅ Geri</button>
       <h1 className="PageTitle">Şiirini Nasıl Yazacaksın?</h1>
       <div className="GridThree">
-        <div className="SelectionCard" onClick={() => temaSecimineGit(null, 'dortluk_modu')}><div className="CardIcon">🎤</div><h3>Dörtlüğü Devam Ettir</h3><p>Kıvılcım başlasın, sen devam et.</p></div>
+        <div className="SelectionCard" onClick={() => temaSecimineGit(null, 'dortluk_modu')}><div className="CardIcon">🎤</div><h3>Dörtlüğü Devam Ettir</h3><p>Yazar Pusulası başlasın, sen devam et.</p></div>
         <div className="SelectionCard" onClick={() => temaSecimineGit(null, 'kelime_modu')}><div className="CardIcon">✨</div><h3>Kelimelerle Oyna</h3><p>Sana verilen kelimelerle şiir yaz.</p></div>
         <div className="SelectionCard" onClick={() => temaSecimineGit(null, 'gorsel_modu')}><div className="CardIcon">🖼️</div><h3>Görselden İlham Al</h3><p>Sürpriz bir resme bakarak yaz.</p></div>
       </div>
@@ -184,7 +205,7 @@ const PlanlamaAtolyesi = () => {
       {isLoading ? (
         <div style={{textAlign:'center', marginTop:'50px'}}>
            <img src={MaskotDusunuyor} alt="Düşünüyor" style={{height:'250px', objectFit:'contain', marginBottom:'20px'}} />
-           <h2 style={{color: '#ff9f43'}}>Kıvılcım GenAI Düşünüyor...</h2>
+           <h2 style={{color: '#ff9f43'}}>Yazar Pusulası GenAI Düşünüyor...</h2>
         </div>
       ) : (
         <div className="GridThree">
@@ -243,9 +264,9 @@ const PlanlamaAtolyesi = () => {
     <div className="SelectionContainer">
       <button className="BackButton" onClick={() => setView('tema_secimi')}>⬅ Geri</button>
       <h1 className="PageTitle">Öyküye Nasıl Başlayalım?</h1>
-      {isLoading ? <div style={{textAlign:'center'}}><img src={MaskotDusunuyor} height="200" /><h2 style={{color:'#ff9f43'}}>Kıvılcım GenAI Düşünüyor...</h2></div> : 
+      {isLoading ? <div style={{textAlign:'center'}}><img src={MaskotDusunuyor} height="200" /><h2 style={{color:'#ff9f43'}}>Yazar Pusulası GenAI Düşünüyor...</h2></div> : 
       <div className="GridTwo">
-        <div className="SelectionCard" onClick={() => fetchOykuBaslatici('sen_baslat')}><div className="CardIcon">🚀</div><h3>Sen Başlat!</h3><p>Kıvılcım bir giriş cümlesi versin.</p></div>
+        <div className="SelectionCard" onClick={() => fetchOykuBaslatici('sen_baslat')}><div className="CardIcon">🚀</div><h3>Sen Başlat!</h3><p>Yazar Pusulası bir giriş cümlesi versin.</p></div>
         <div className="SelectionCard" onClick={() => fetchOykuBaslatici('secenek_ver')}><div className="CardIcon">🧩</div><h3>Bana Seçenek Ver</h3><p>Kahraman, Yer ve Olay önerisi al.</p></div>
       </div>}
     </div>

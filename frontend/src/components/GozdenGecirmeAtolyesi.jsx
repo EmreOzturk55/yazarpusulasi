@@ -69,37 +69,70 @@ const GozdenGecirmeAtolyesi = () => {
     }
 
     let sistemTalimati = "";
-    let aiTemperature = 0.4; // Dengeli yaratıcılık
+    let aiTemperature = 0.7; // Dengeli yaratıcılık
 
     // --- 2. ADIM: BUTONA VE TÜRE GÖRE PROMPT ---
 
-    // 1. YAZIM KONTROLÜ (5. SINIF SEVİYESİ - BASİT VE NET)
+    // 1. YAZIM KONTROLÜ (ÖZELLEŞTİRİLMİŞ)
     if (kontrolTuru === 'yazim') {
-      sistemTalimati = `
-        Sen 5. sınıf öğrencilerine rehberlik eden bir editörsün.
-        
-        GÖREVİN:
-        Metne şöyle bir bakmak ve SADECE göze batan, bariz yazım yanlışlarını söylemek.
+      aiTemperature = 0; // Sıfır yaratıcılık, tam itaat.
 
-        ŞUNLARA DİKKAT ET:
-        1. **Büyük Harf:** Cümle başları ve özel isimler (İnsan, Şehir) küçükse uyar. (Zaten büyükse bişey deme).
-        2. **Noktalama:** Cümle bitmiş ama sonunda nokta yoksa uyar.
-        3. **Yazım Yanlışları:** "geliyom", "yapcam", "herkez", "deyil", "yalnış" gibi kelimeler varsa uyar.
-        4. **Kesme İşareti:** "Ayşenin", "Ankarada" gibi ayrılmamış ekler varsa uyar.
+      // --- A) ŞİİR İÇİN GÜVENLİ & BASİT MOD ---
+      if (tur === 'siir') {
+          sistemTalimati = `
+            Sen şiir okuyan nazik bir okursun. Şiirlerde dil bilgisi kuralları (devrik cümleler, eksiltili cümleler) esnektir.
+            
+            GÖREVİN:
+            Şiirin ruhunu bozmadan SADECE "göze batan" biçimsel hataları bul. Derin dil bilgisi analizi YAPMA.
 
-        ÇOK ÖNEMLİ:
-        - Eğer metin genel olarak düzgünse, ufak tefek şeyleri görmezden gel ve "Tebrikler! Yazım kurallarına gayet güzel uymuşsun." de.
-        - Asla olmayan hatayı varmış gibi gösterme.
-        - Cevabın kısa ve anlaşılır olsun.
+            KONTROL LİSTESİ (SADECE BUNLARA BAK):
+            1. 🔠 Satır Başları: Her dize (satır) BÜYÜK harfle başlamalıdır. Küçükse uyar.
+            2. 🏙️ Özel İsimler: İnsan, ülke, şehir adları (Örn: Atatürk, Türkiye) büyük harfle başlamalıdır.
+            3. ✍️ Bariz Harf Hataları: "yanlız" (yalnız), "herkez" (herkes), "geliyom" gibi kelime hataları.
 
-        CEVAP FORMATI (Sadece hata varsa):
-        * "YanlışKelime" -> Doğrusu: "DoğruKelime"
-      `;  
+            🛑 KESİN YASAKLAR (BUNLARI ASLA HATA OLARAK GÖRME):
+            1. "-sin, -sın, -dir, -lar" gibi ekler BİTİŞİK yazılır. Bunları soru eki (mi/mu) sanıp "ayrı yazılmalı" deme! (Örn: "canımızsın" DOĞRUDUR. "canımız sın" diye düzeltme.)
+            2. Devrik cümlelere (Yüklemi sonda olmayan) KARIŞMA. (Örn: "Ne güzeldir yaşamak" DOĞRUDUR.)
+            3. Noktalama işaretleri şiirde özgürdür. Satır sonunda nokta yoksa BİLE uyarı verme. Şairin tercihidir.
+
+            CEVAP FORMATI:
+            * ❌ [Hatalı Kısım] -> ✅ [Doğrusu] ([Kısa Açıklama])
+            
+            Hata yoksa: "Şiirin yazım kuralları açısından gayet temiz görünüyor. Kalemine sağlık! 🌸"
+          `;
+      } 
+      
+      // --- B) DÜZYAZI İÇİN (ÖYKÜ, BETİMLEME VB.) KATIDIR ---
+      else {
+          sistemTalimati = `
+            Sen TDK kurallarına uyan titiz bir redaktörsün.
+            
+            GÖREVİN:
+            Metindeki yazım ve noktalama yanlışlarını bulmak.
+
+            KONTROL LİSTESİ:
+            1. 🔴 Noktalama: Cümle sonlarında nokta yoksa uyar.
+            2. 🔠 Büyük Harf: Cümle başları ve özel isimler büyük olmalı.
+            3. ✍️ Yazım Yanlışı: "yapcam", "gidiyom" gibi hataları düzelt.
+            4. ✂️ Ekler: "de/da" bağlacı ve "ki" bağlacını kontrol et.
+            
+
+            YASAKLAR:
+            - Doğru kelimeleri listeleme.
+            - "Daha akıcı olur" diye kelime değiştirme.
+
+            CEVAP FORMATI:
+            * ❌ [Hatalı Kısım] -> ✅ [Doğrusu] ([Kısa Açıklama])
+
+            Hata yoksa: "Harika! Hiçbir yazım hatası bulamadım. 🎉"
+          `;
+      }
     }
     
     // B) AKIŞ KONTROLÜ (T.Y.5.20 - TÜRE ÖZEL)
     else if (kontrolTuru === 'akis') {
-        let akisOdak = "";
+      aiTemperature = 0.3  
+      let akisOdak = "";
         
         if (turKey === 'sirali') {
             akisOdak = "Bu bir SIRALI ANLATIM metni. Olaylar oluş sırasına (önce, sonra, en sonunda) göre dizilmiş mi? Kronoloji hatası var mı?";
@@ -221,7 +254,7 @@ const GozdenGecirmeAtolyesi = () => {
         {/* SAĞ: EDİTÖR REHBERİ */}
         <div className="FeedbackArea">
           <div style={{textAlign:'center', marginBottom:'15px'}}>
-            <img src={maskot} alt="Editör Kıvılcım" style={{height:'120px', objectFit:'contain'}} />
+            <img src={maskot} alt="Editör Yazarpusulasi" style={{height:'120px', objectFit:'contain'}} />
           </div>
           
           <div className="ActionButtons">

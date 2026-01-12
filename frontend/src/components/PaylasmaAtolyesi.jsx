@@ -85,7 +85,7 @@ const PaylasmaAtolyesi = () => {
             {/* 1. Maskot */}
             <img 
               src={MaskotMutlu} 
-              alt="Mutlu Kıvılcım" 
+              alt="Mutlu Yazarpusulasi" 
               style={{height:'200px', animation:'float 3s infinite ease-in-out'}} 
               onError={(e) => {e.target.src = MaskotNormal}} 
             />
