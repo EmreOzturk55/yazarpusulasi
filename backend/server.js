@@ -24,7 +24,7 @@ if (!process.env.GEMINI_API_KEY) {
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 // Kararlı model
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
+const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite" });
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
