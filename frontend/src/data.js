@@ -10,7 +10,7 @@ import pinokyoImg from './assets/karakterler/pinokyo.png';
 import savasciKizImg from './assets/karakterler/savasci_kiz.png';
 
 // ÖRNEK METİN GÖRSELLERİ (Bunlar değişmedi)
-import snoopyImg from './assets/ornekler/snoopy.jpg';
+import peterImg from './assets/ornekler/peter.jpg';
 import aliMirmirImg from './assets/ornekler/ali_ve_mirmir.jpg';
 import deneyImg from './assets/ornekler/deney.jpg';
 import telefonImg from './assets/ornekler/telefon.jpg';
@@ -44,9 +44,9 @@ export const DUZ_YAZI_TURLERI = [
     aciklama: 'Bir karakteri detaylıca anlat.',
     bilgiBaslik: 'Betimleme Paragrafı Nedir?',
     bilgiMetni: 'Betimleme paragrafı, bir kişiyi, yeri, nesneyi ya da bir durumu okuyanın zihninde canlandıracak şekilde ayrıntılı olarak anlatan paragraftır. Bu tür paragraflarda amaç, okura adeta bir resim çizmek gibidir. Yazar, renkleri, şekilleri, sesleri, kokuları ve diğer özellikleri anlatır; böylece okur, anlatılan şeyi kendi gözleriyle görüyormuş gibi hisseder.',
-    ornekBaslik: "Betimleme Örneği (Snoopy)",
-    ornekMetin: 'Snoopy, küçük beyaz gövdesi ve siyah kulaklarıyla tanınan sevimli bir köpektir. Yürüyüşü hafifçe sallantılıdır ve çoğu zaman yüzünde kendinden emin, hayalperest bir ifade bulunur. Kırmızı kulübesinin tepesinde uzanmayı sever; orası onun hem düşünme köşesi hem de hayal dünyasına açılan kapısıdır. Bazen bir pilot, bazen bir yazar, bazen de filozof olur. Gerçeklerden çok hayallerde yaşamayı seven Snoopy, sakin ama bir o kadar da renkli kişiliğiyle etrafındakilere neşeli ve sıcak bir enerji yayar.',
-    resim: snoopyImg
+    ornekBaslik: "Betimleme Örneği (Peter Pan)",
+    ornekMetin: 'Peter Pan, hiç büyümeyen ve hayal gücünün sınırlarını zorlayan efsanevi bir çocuktur. Dış görünüşüyle tam bir macera tutkunudur. Yeşil yapraklardan dikilmiş kıyafetleri, sivri külah şapkası ve sırtındaki küçük hançeriyle her an yeni bir serüvene atılmaya hazırdır. Var olmayan Ülke’ de yaşayan Peter, peri tozu sayesinde gökyüzünde bir kuş gibi özgürce uçabilir. Kaptan Kanca ve korsanlarına karşı cesurca savaşırken bile yüzünden o haylaz ve muzip gülümsemesi hiç eksik olmaz. Sorumluluklardan kaçan, her zaman çocuk kalmak isteyen bu neşeli karakter, liderlik ettiği Kayıp Çocuklar ile birlikte dostluğun ve bitmeyen çocukluğun sembolüdür.',
+    resim: peterImg
   },
   {
     id: 'oykuleyici',

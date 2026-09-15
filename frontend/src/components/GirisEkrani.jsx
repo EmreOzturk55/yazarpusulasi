@@ -107,10 +107,10 @@ const GirisEkrani = () => {
               
               <div style={{fontSize: '1.1rem', lineHeight: '1.6'}}>
                 <p><strong>Geliştirici:</strong> Emre ÖZTÜRK (<a href="mailto:emreozturk@gmail.com" style={{color:'#ff9f43'}}>emreozturk@gmail.com</a>)</p>
-                <p><strong>Akademik Danışman:</strong> Doç. Dr. Mazhar BAL (<a href="mailto:balmazhar@gmail.com" style={{color:'#ff9f43'}}>balmazhar@gmail.com</a>)</p>
+                <p><strong>Akademik Danışman:</strong> Prof. Dr. TÜLİN ARSEVEN (<a href="mailto:tarseven@akdeniz.edu.tr" style={{color:'#ff9f43'}}>tarseven@akdeniz.edu.tr</a>)</p>
                 <br/>
                 <p style={{fontStyle: 'italic', backgroundColor: '#fefce8', padding: '20px', borderRadius: '15px', borderLeft:'5px solid #ff9f43'}}>
-                  "Bu GenAI aracı, 5. sınıf öğrencilerinin 2024 Türkiye Yüzyılı Maarif Modeli Türkçe Öğretim Programı hedefleri doğrultusunda, 'derin öğrenme' prensipleriyle yazma becerilerini geliştirmeyi amaçlayan doktora tez çalışması kapsamında geliştirilmiştir."
+                  "Bu GenAI aracı, 5. sınıf öğrencilerinin 2026 Türkiye Yüzyılı Maarif Modeli Türkçe Öğretim Programı hedefleri doğrultusunda, 'derin öğrenme' prensipleriyle yazma becerilerini geliştirmeyi amaçlayan doktora tez çalışması kapsamında geliştirilmiştir."
                 </p>
                 <br/>
                 <p style={{fontSize: '0.9rem', color: '#888', marginTop:'20px', borderTop:'1px solid #eee', paddingTop:'10px'}}>
